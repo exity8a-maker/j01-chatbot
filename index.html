@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>J-0.1</title>
+<meta name="claude:search" content="Um chatbot web em português com tema de robô chamado J-0.1: você digita uma mensagem e o robô responde em tempo real, numa conversa com balões em visual minimalista, com avatar de robô minimalista em preto, branco e cinza. Tem sugestões para começar, botão para parar a resposta e para limpar a conversa. Parecido com um app de mensagens ou assistente virtual.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0a0a);--ink:light-dark(#111,#eee);--soft:light-dark(#f2f2f2,#1a1a1a);--line:light-dark(#e2e2e2,#2a2a2a);--acc:light-dark(#111,#eee);--acc2:light-dark(#111,#eee);--on:light-dark(#fff,#111);--muted:light-dark(#777,#888)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;display:flex;flex-direction:column;overflow-x:clip}
+header{border-bottom:1px solid var(--line);padding:10px 16px;background:var(--bg)}
+header>div{max-width:820px;margin:auto;display:flex;align-items:center;gap:12px}
+header svg{width:32px;height:32px;flex:none}
+header h1{font:600 18px/1.1 Inter,sans-serif;margin:0;letter-spacing:-.01em}
+header p{margin:0;font-size:13px;color:var(--muted)}
+.t{flex:1}
+#st::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#888;margin-right:6px}
+#st.off::before{background:transparent;border:1px solid #888}
+button{font:inherit;cursor:pointer;border-radius:10px;min-height:44px;padding:0 16px;border:0}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--muted);outline-offset:2px}
+#clear{background:none;color:var(--muted);border:1px solid var(--line)}
+main{flex:1;overflow-y:auto}
+#log{max-width:820px;margin:auto;padding:20px 16px;display:flex;flex-direction:column;gap:14px}
+.m{max-width:85%;padding:10px 14px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.u{align-self:flex-end;background:var(--acc);color:var(--on);border-bottom-right-radius:3px}
+.a{align-self:flex-start;background:var(--soft);border-bottom-left-radius:3px}
+.a::before{content:"J-0.1";display:block;font:600 11px Inter,sans-serif;color:var(--muted);margin-bottom:2px}
+.err{color:var(--muted);font-style:italic}
+#hello{text-align:center;padding:5vh 0 12px}
+#hello svg{width:min(96px,25vw);height:auto;}
+#hello b{display:block;font:600 clamp(28px,6vw,40px)/1.05 Inter,sans-serif;letter-spacing:-.02em;margin:12px 0 8px}
+#hello p{color:var(--muted);margin:0 0 20px}
+#sug{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#sug button{background:none;color:var(--ink);border:1px solid var(--line)}
+#sug button:hover{background:var(--soft)}
+form{border-top:1px solid var(--line);padding:12px 16px;background:var(--bg)}
+form>div{max-width:820px;margin:auto;display:flex;gap:8px;align-items:flex-end}
+textarea{flex:1;font:16px/1.4 inherit;font-family:inherit;resize:none;border:1px solid var(--line);border-radius:12px;padding:11px 14px;background:var(--bg);color:var(--ink);max-height:160px}
+#send{background:var(--acc);color:var(--on);font-weight:600}
+small{display:block;text-align:center;color:var(--muted);font-size:13px;margin-top:6px}
+.eye{animation:blink 4s infinite;transform-origin:center;transform-box:fill-box}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@media(prefers-reduced-motion:reduce){.eye{animation:none}}
+</style>
+</head>
+<body>
+<header><div><svg viewBox="0 0 40 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><line x1="20" y1="2" x2="20" y2="10"/><rect x="6" y="10" width="28" height="24" rx="4"/><circle class="eye" cx="15" cy="22" r="2" fill="currentColor" stroke="none"/><circle class="eye" cx="25" cy="22" r="2" fill="currentColor" stroke="none"/></svg><div class="t"><h1>J-0.1</h1><p id="st">online</p></div><button id="clear" type="button">Limpar</button></div></header>
+<main id="scr"><div id="log">
+<div id="hello"><svg viewBox="0 0 40 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><line x1="20" y1="2" x2="20" y2="10"/><rect x="6" y="10" width="28" height="24" rx="4"/><circle class="eye" cx="15" cy="22" r="2" fill="currentColor" stroke="none"/><circle class="eye" cx="25" cy="22" r="2" fill="currentColor" stroke="none"/></svg><b>Olá, humano!</b><p>Sou o J-0.1, seu robô assistente. Em que posso ajudar?</p><div id="sug"></div></div>
+</div></main>
+<form id="f"><div><textarea id="q" rows="1" placeholder="Mande uma mensagem para o J-0.1…" aria-label="Mensagem"></textarea><button id="send" type="submit">Enviar</button></div><small>J-0.1 funciona com o Claude. Respostas podem conter erros.</small></form>
+<script>
+{
+const sugs=["Me dê 3 ideias de jantar rápido","Explique o que é inteligência artificial","Me ajude a escrever um e-mail educado"];
+const $=i=>document.getElementById(i),log=$("log"),q=$("q"),send=$("send");
+let msgs=[],busy=null;
+
+$("sug").innerHTML=sugs.map(s=>`<button type="button">${s}</button>`).join("");
+$("sug").onclick=e=>{if(e.target.tagName==="BUTTON"){q.value=e.target.textContent;ask()}};
+
+function bubble(cls,text){const d=document.createElement("div");d.className="m "+cls;d.textContent=text;log.appendChild(d);$("scr").scrollTop=1e9;return d}
+function render(){log.querySelectorAll(".m").forEach(e=>e.remove());$("hello").hidden=msgs.length>0;msgs.forEach(m=>bubble(m.role==="user"?"u":"a",m.content))}
+
+async function ask(){
+  const text=q.value.trim();if(!text||busy)return;
+  q.value="";q.style.height="";
+  msgs.push({role:"user",content:text});$("hello").hidden=true;bubble("u",text);
+  const b=bubble("a","…");busy=new AbortController();send.textContent="Parar";
+  let out="";
+  try{
+    const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:msgs}),signal:busy.signal});
+    if(!r.ok||!r.body)throw new Error(r.status);
+    const rd=r.body.getReader(),dec=new TextDecoder();
+    for(;;){const{done,value}=await rd.read();if(done)break;out+=dec.decode(value,{stream:true});b.textContent=out;$("scr").scrollTop=1e9}
+  }catch(e){
+    if(e?.name!=="AbortError"&&!out)bubble("a err","Não consegui responder agora. Tente de novo.");
+  }
+  if(out){b.textContent=out;msgs.push({role:"assistant",content:out})}else{b.remove();msgs.pop()}
+  busy=null;send.textContent="Enviar";save();
+}
+
+function save(){try{localStorage.setItem("chat",JSON.stringify(msgs))}catch{}}
+
+$("f").addEventListener("submit",e=>{e.preventDefault();busy?busy.abort():ask()});
+q.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();ask()}});
+q.addEventListener("input",()=>{q.style.height="";q.style.height=q.scrollHeight+"px"});
+$("clear").onclick=()=>{busy?.abort();msgs=[];save();render()};
+
+try{msgs=JSON.parse(localStorage.getItem("chat")||"[]")}catch{}
+render();
+}
+</script>
+</body>
+</html>
